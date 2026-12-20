@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Driving vs Train Time Matrix</title>
-<meta name="claude:search" content="A matrix chart comparing approximate driving and train journey times between 21 towns and cities in northern and central England, East Anglia, and London. Toggle between driving, train, and the difference. Colour-coded heatmap, similar to a distance table or travel-time grid.">
+<meta name="claude:search" content="A matrix chart comparing approximate driving and train journey times between 22 towns and cities in northern and central England, East Anglia, and London. Toggle between driving, train, and the difference. Colour-coded heatmap, similar to a distance table or travel-time grid.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--line:#d9d9d2;--acc:#1f5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -29,7 +29,7 @@ td:hover{outline:2px solid var(--acc);outline-offset:-2px}
 </head>
 <body>
 <h1>Driving vs train times</h1>
-<p>Approximate typical journey times (h:mm) between 21 towns. Driving assumes normal traffic; train is the usual quickest service, often with changes. Bus is the typical coach or local bus option, usually with changes on longer trips.</p>
+<p>Approximate typical journey times (h:mm) between 22 towns. Driving assumes normal traffic; train is the usual quickest service, often with changes. Bus is the typical coach or local bus option, usually with changes on longer trips.</p>
 <div class="tabs" role="group" aria-label="View">
 <button data-m="car" aria-pressed="true">Driving</button>
 <button data-m="train" aria-pressed="false">Train</button>
@@ -39,7 +39,7 @@ td:hover{outline:2px solid var(--acc);outline-offset:-2px}
 <div class="wrap"><table id="t"></table></div>
 <p class="note">Green = shorter, red = longer. “n/a” = no railway station (Wetherby, Holmfirth). Figures are estimates from general knowledge; check National Rail or a route planner before travelling.</p>
 <script>
-var T=["Bridlington","Lincoln","Wetherby","Knaresborough","Harrogate","Leeds","Manchester","Liverpool","Chester","Cheltenham","Buxton","Sheffield","Nottingham","Norwich","Lowestoft","London","York","Huddersfield","Reedham (Norfolk)","Holmfirth","Stamford (Lincolnshire)"];
+var T=["Bridlington","Lincoln","Wetherby","Knaresborough","Harrogate","Leeds","Manchester","Liverpool","Chester","Cheltenham","Buxton","Sheffield","Nottingham","Norwich","Lowestoft","London","York","Huddersfield","Reedham (Norfolk)","Holmfirth","Stamford (Lincolnshire)","Hull"];
 var N=null;
 var C=[[125,80,85,90,95,150,170,180,240,160,120,145,230,255,270],
 [90,100,105,95,135,165,165,170,120,80,60,170,195,170],
@@ -101,6 +101,10 @@ function ext3(m,s){for(var i=0;i<20;i++){m[i][20]=m[20][i]=s[i]}}
 ext3(MC,[170,75,120,130,135,130,165,200,190,135,150,110,70,130,170,125,150,150,155,160]);
 ext3(MR,[300,130,N,200,180,150,200,260,310,170,270,135,75,110,165,90,140,190,140,N]);
 ext3(MB,[500,200,340,380,370,330,380,420,450,360,400,260,150,230,290,200,360,390,300,410]);
+function ext4(m,s){for(var i=0;i<21;i++){m[i][21]=m[21][i]=s[i]}}
+ext4(MC,[45,80,75,85,90,60,105,135,150,210,125,80,105,200,225,215,60,80,225,85,130]);
+ext4(MR,[50,150,N,120,110,60,140,190,230,300,215,100,150,300,340,165,60,105,330,N,250]);
+ext4(MB,[80,160,150,185,170,100,170,220,270,360,270,140,180,380,430,290,90,170,440,195,340]);
 function hm(v){var h=Math.floor(v/60),m=v%60;return h+":"+(m<10?"0":"")+m}
 function render(mode){
 var t=document.getElementById("t"),h="<tr><th></th>";
